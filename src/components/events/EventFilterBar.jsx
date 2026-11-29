@@ -97,14 +97,16 @@ export default function EventFilterBar() {
           </button>
         </div>
 
+
+
         {/* Sorting Dropdown */}
         <div className="relative min-w-35">
           <select
             name="sort"
             className="w-full px-3 py-2 text-xs font-medium rounded-xl bg-[#FAF9F5] border border-[#DDD9CE] focus:border-[#E65100] outline-none text-stone-800 appearance-none cursor-pointer"
           >
-            <option value="startDate_asc">Earliest First</option>
-            <option value="startDate_desc">Latest First</option>
+            <option value="startDate_asc">Soonest First</option>
+            <option value="startDate_desc">Further Out</option>
             <option value="price_asc">Price: Low to High</option>
             <option value="price_desc">Price: High to Low</option>
             <option value="title_asc">Title: A – Z</option>
@@ -184,7 +186,7 @@ export default function EventFilterBar() {
               <button
                 key={cat._id || cat.id}
                 type="button"
-                onClick={() => updateParams({ category: cat.name })}
+                onClick={() => updatepram({ category: cat.name })}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-150 cursor-pointer flex items-center gap-1.5 ${
                   activeCategory === cat.name
                     ? "bg-stone-800 text-white border-stone-800"
