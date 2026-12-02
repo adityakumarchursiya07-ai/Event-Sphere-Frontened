@@ -9,7 +9,9 @@ export function useEventFilter() {
         return {
             format: serchParam.get("format") || "",
             isPaid: serchParam.get("isPaid") === "true" ? true : ispaidParam === "false" ? false : "",
-            category : serchParam.get("category") || ""
+            category : serchParam.get("category") || "" , 
+            search : serchParam.get("search") || "" ,
+            city : serchParam.get("city") || "All"
         }
 
     }, [serchParam])
@@ -43,6 +45,14 @@ export function useEventFilter() {
 
         if (filters.category ) {
             params.set("category", String(filters.category));
+        }
+
+        if (filters.search ) {
+            params.set("search", String(filters.search));
+        }
+
+        if (filters.city !== "All" ) {
+            params.set("city", String(filters.city));
         }
 
         return params.toString()
