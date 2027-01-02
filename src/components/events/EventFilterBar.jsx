@@ -1,6 +1,7 @@
 import { usedebounce } from "@/hooks/usedebounce";
 import { useEventFilter } from "@/hooks/useEventFilter";
 import api from "@/lib/axios";
+import { endOfDay, format, parseISO, toDate } from "date-fns";
 import {
   Calendar,
   ChevronDown,
@@ -22,7 +23,10 @@ export default function EventFilterBar() {
   const isDebouncing = searchVal.trim() !== filters.search.trim();
   const [isDatePickerOpen, setISDatePickerOpen] = useState(false);
   const [calendarTab, setCalenderTab] = useState("dates");
-  const [range , setRange] = useState({from : undefined , to : undefined})
+  const [range, setRange] = useState({
+    from: filters.startDate ? parseISO(filters.startDate) : undefined,
+    to: filters.endDate ? parseISO(filters.endDate) : undefined,
+  });
 
   const CITIES = [
     "All",
@@ -86,9 +90,42 @@ export default function EventFilterBar() {
     updatepram({ sort, order });
   }
 
-  function handelRangeSelect (range , triggeredDate){
-    // console.log(range , triggeredDate);
-    setRange(range)
+  function handelRangeSelect(r, triggeredDate) {
+    if (!triggeredDate) {
+      setRange({ from: undefined, to: undefined });
+      updatepram({ startDate: null, endDate: null });
+      return;
+    }
+
+    let clickedTime = new Date(triggeredDate).getTime();
+    let fromTime = range.from ? new Date(range.from).getTime() : undefined;
+    let toTime = range.to ? new Date(range.to).getTime() : undefined;
+    let nextRange;
+    let hasRangeActive = Boolean(fromTime && toTime && fromTime === toTime);
+
+    if (clickedTime === fromTime || clickedTime === toTime) {
+      //double click 
+      nextRange = { from: triggeredDate, to: triggeredDate };
+    } else if (clickedTime < fromTime) {
+      //resret
+      nextRange = { from: triggeredDate, to: undefined };
+    } else if (hasRangeActive) {
+      //full range 
+      nextRange = { from: triggeredDate, to: undefined };
+    } else if (clickedTime > fromTime) {
+      //select range
+      nextRange = { from: range.from, to: triggeredDate };
+    } else {
+      nextRange = { from: triggeredDate, to: undefined };
+    }
+
+    setRange(nextRange);
+    updatepram({
+      startDate: format(nextRange.from, "yyyy-MM-dd"),
+      endDate: nextRange.to
+        ? format(nextRange.to, "yyyy-MM-dd")
+        : format(nextRange.from, "yyyy-MM-dd"),
+    });
   }
 
   const totalcategorieEvent = useMemo(() => {
@@ -213,15 +250,14 @@ export default function EventFilterBar() {
                       pagedNavigation
                       navLayout="around"
                       selected={range}
-                      // onSelect={handelRangeSelect}
+                      onSelect={handelRangeSelect}
                       mode="range"
                       disabled={{ before: new Date() }}
                       numberOfMonths={2}
                       formatters={{
                         formatWeekdayName: (date) =>
-                          ["S","M","T","W","T","F","S","S"][
+                          ["S", "M", "T", "W", "T", "F", "S", "S"][
                             date.getDay()
-                            
                           ],
                       }}
                     />
@@ -323,7 +359,10 @@ export default function EventFilterBar() {
         {hasActiveFilter && (
           <button
             type="button"
-            onClick={resetFilters}
+            onClick={() => {
+              resetFilters();
+              setSearchVal("");
+            }}
             className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 rounded-xl transition-colors shrink-0 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />

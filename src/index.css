@@ -63,15 +63,16 @@
   margin: 0 !important;
 }
 
-.rdp-day_selected, .rdp-selected {
-  background-color: #e65100 !important;
+.airbnb-day-picker .rdp-selected .rdp-day_button {
+   background-color: #222222 !important;
   color: #ffffff !important;
-  font-weight: 600;
+  font-weight: 700 !important;
+  border-radius: 9999px !important;
 }
-
+/* 
 .rdp-day_today, .rdp-today {
   border-bottom: 2px solid #e65100;
-}
+} */
 
 .embla__viewport {
   overflow: hidden;
@@ -86,8 +87,8 @@
   min-width: 0;
 }
 
-@import "tailwindcss";
-@config "../tailwind.config.js";
+/* @import "tailwindcss";
+@config "../tailwind.config.js"; */
 
 @layer base {
   :root {
@@ -311,6 +312,8 @@
 .airbnb-day-picker .rdp-day_button:hover:not(:disabled) {
   border: 1px solid #222222 !important;
   background-color: #ffffff !important;
+    color: #222222 !important;
+
 }
 
 .airbnb-day-picker .rdp-outside {

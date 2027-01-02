@@ -19,6 +19,8 @@ export function useEventFilter() {
       city: serchParam.get("city") || "All",
       sort: serchParam.get("sort") || "startDate",
       oredr: serchParam.get("order") || "asc",
+      startDate : serchParam.get("startDate") || null ,
+      endDate : serchParam.get("endDate") || null ,
     };
   }, [serchParam]);
   // function filters() {
@@ -64,6 +66,12 @@ export function useEventFilter() {
     }
     if (filters.oredr) {
       params.set("order", String(filters.oredr));
+    }
+    if (filters.fromDate) {
+      params.set("fromDate", String(filters.fromDate));
+    }
+    if (filters.endDate) {
+      params.set("endDate", String(filters.endDate));
     }
 
     return params.toString();
